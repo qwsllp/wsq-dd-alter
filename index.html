@@ -34,6 +34,13 @@ button:focus-visible { outline: 1px solid #929292; outline-offset: 4px }
 .author-link:hover { color: #aaa }
 .plugin-link { background: #fff; color: #080808; text-align: left; padding-left: 4.9%; font-weight: 400; line-height: 1 }
 .plugin-link:hover { background: #d4d4d4 }
+#editor {
+  --stage-height: .66;
+  --editor-header-top: 15.3%;
+  --wordmark-size: clamp(11px, 1.02vw, 20px);
+  --hint-size: clamp(11px, 1.01vw, 20px);
+  --hint-gap: 1px;
+}
 .stage {
   position: absolute;
   inset: 0 auto auto 0;
@@ -61,10 +68,11 @@ button:focus-visible { outline: 1px solid #929292; outline-offset: 4px }
   position: absolute;
   z-index: 2;
   right: 3.1%;
-  top: 26.65%;
+  top: calc(var(--editor-header-top) / var(--stage-height) + var(--wordmark-size) * 1.18 + var(--hint-gap) - 5px);
   color: #7b7b7b;
   letter-spacing: -.03em;
-  font-size: clamp(11px, 1.02vw, 20px);
+  font-size: var(--hint-size);
+  line-height: 1.05;
   text-align: right;
   padding: 5px 0;
 }
@@ -96,7 +104,7 @@ button:focus-visible { outline: 1px solid #929292; outline-offset: 4px }
   width: max-content;
   max-width: 32.5%;
   transform: translateX(-50%);
-  top: 15.3%;
+  top: var(--editor-header-top);
   display: flex;
   flex-direction: column;
   align-items: flex-end;
@@ -110,13 +118,13 @@ button:focus-visible { outline: 1px solid #929292; outline-offset: 4px }
   color: #050505;
   padding: .07em .25em .11em;
   font: inherit;
-  font-size: clamp(11px, 1.02vw, 20px);
+  font-size: var(--wordmark-size);
   line-height: 1;
   letter-spacing: -.03em;
   white-space: nowrap;
 }
 .wordmark:hover { background: #696969 }
-.effect-hint { margin: 1px 0 0; color: #777; font-size: clamp(11px, 1.01vw, 20px); }
+.effect-hint { margin: var(--hint-gap) 0 0; color: #777; font-size: var(--hint-size); }
 .effect-digit { position: absolute; display: grid; place-items: center; padding: 0; transition: opacity .16s ease; z-index: 2; }
 .effect-digit img { display: block; width: 100%; height: auto; user-select: none; pointer-events: none; }
 .effect-digit:hover { opacity: .73 }
@@ -238,14 +246,13 @@ button:focus-visible { outline: 1px solid #929292; outline-offset: 4px }
 .about-back:hover { color: #929292; }
 @media (max-width: 640px) {
   .home-nav { grid-template-columns: 43% 1fr; min-height: 28px }
+  #editor { --stage-height: .62; --wordmark-size: clamp(9px, 2.3vw, 13px); --hint-size: clamp(10px, 2.5vw, 14px); --hint-gap: 5px; }
   .stage { width: 72%; height: 62% }
-  .editor-text { left: 86%; max-width: 28%; top: 15.3%; padding: 0 5px }
+  .editor-text { left: 86%; max-width: 28%; padding: 0 5px }
   .gallery { left: 72%; bottom: 3%; }
   .gallery-item { width: 90%; }
   .gallery-item .save-png { font-size: 9px; }
-  .wordmark { font-size: clamp(9px, 2.3vw, 13px) }
-  .effect-hint { font-size: clamp(10px, 2.5vw, 14px); margin-top: 5px }
-  .add-photo { top: 25%; right: 4%; }
+  .add-photo { right: 4%; }
   .effect-digit[data-effect="1"] { left: 19%; top: 73%; width: 12% }
   .effect-digit[data-effect="2"] { left: 44%; top: 73%; width: 16% }
   .effect-digit[data-effect="3"] { left: 69%; top: 68%; width: 15% }
